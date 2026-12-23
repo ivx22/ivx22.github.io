@@ -7,7 +7,7 @@
 <meta name="description" content="ivx22 makes things they like, mostly for fun: small tools for the Mac, Android TV and iPhone.">
 <meta name="theme-color" content="#0E0F12">
 <meta property="og:title" content="ivx22">
-<meta property="og:description" content="I make things I like, mostly for fun. CamKey, Hush and iByte, with more moving in.">
+<meta property="og:description" content="I make things I like, mostly for fun. CamKey, Hush, iByte and Encore, with more moving in.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ivx22.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 :root{
   --bg:#0E0F12;--surface:#15161A;--well:#101114;--line:#2B2C33;--line-soft:#24252B;
   --text:#EDEDEF;--soft:#D4D5DA;--muted:#B4B5BC;--faint:#9A9BA3;
-  --yellow:#FFD43B;--green:#3DD598;--blue:#6CB8FF;--red:#FF8A70;
+  --yellow:#FFD43B;--green:#3DD598;--blue:#6CB8FF;--red:#FF8A70;--violet:#C3A6FF;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
@@ -40,6 +40,7 @@ a{color:inherit}
 @keyframes line{0%,6%{opacity:0;transform:translateX(-8px)}12%,90%{opacity:1;transform:none}100%{opacity:0}}
 @keyframes pulse{50%{opacity:.3}}
 @keyframes blip{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+@keyframes beat{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @keyframes shimmer{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
 .rise{animation:rise .8s var(--ease) both}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -74,7 +75,7 @@ h2{margin:10px 0 40px;font-weight:700;font-size:44px;letter-spacing:-.02em}
 .stack{display:flex;flex-direction:column;gap:28px}
 .card{display:flex;flex-wrap:wrap;gap:40px;padding:36px;background:var(--surface);border:1px solid var(--line);border-radius:24px;transition:transform .4s var(--ease),border-color .4s,opacity .9s var(--ease)}
 .card:hover,.js .card.reveal.in:hover{transform:translateY(-4px)}
-.card.y:hover{border-color:var(--yellow)}.card.g:hover{border-color:var(--green)}.card.b:hover{border-color:var(--blue)}
+.card.y:hover{border-color:var(--yellow)}.card.g:hover{border-color:var(--green)}.card.b:hover{border-color:var(--blue)}.card.v:hover{border-color:var(--violet)}
 .info{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px}
 .head{display:flex;align-items:center;gap:14px}
 .tile{flex:0 0 48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center}
@@ -127,6 +128,12 @@ h2{margin:10px 0 40px;font-weight:700;font-size:44px;letter-spacing:-.02em}
 .code .in{padding-left:16px}
 .code small{margin-top:10px;font-family:'Geist',sans-serif;font-size:12px;color:var(--faint);white-space:normal;animation:none}
 @media (max-width:460px){.phone{display:none}}
+
+/* encore preview */
+.stage{flex:1 1 auto;position:relative;min-height:210px;display:flex;align-items:flex-end;justify-content:center;gap:7px;padding:0 24px 26px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage i{position:relative;width:9px;border-radius:5px;background:var(--violet);transform-origin:bottom;animation:beat .9s ease-in-out infinite alternate}
+.chips span.on{border-color:var(--violet);color:var(--violet)}
 
 /* moving in */
 .moving{margin-top:96px;padding:30px 32px 32px;border:1px dashed #3A3B43;border-radius:24px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center}
@@ -295,6 +302,31 @@ footer{padding:120px 0 56px;display:flex;flex-wrap:wrap;gap:20px 40px;align-item
 </div>
 </article>
 
+<article class="card v reveal">
+<div class="info">
+<div class="head">
+<span class="tile" style="background:var(--violet)"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E0F12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 3v18"/><path d="M16 7v10"/><path d="M20 10v4"/></svg></span>
+<span><span class="name display">Encore</span><span class="tag">Live venue sound for Firefox</span></span>
+</div>
+<p class="why">Puts any song in a live stadium, club or tunnel. I wanted a pitch and speed tool for Firefox, then the stadium took over.</p>
+<ul class="feat">
+<li><span aria-hidden="true" style="color:var(--violet)">&#8226;</span><span>Pick a venue, move your seat and add a real crowd</span></li>
+<li><span aria-hidden="true" style="color:var(--violet)">&#8226;</span><span>Auto mode suits the sound to the song and opens it up at the chorus</span></li>
+<li><span aria-hidden="true" style="color:var(--violet)">&#8226;</span><span>Change pitch and speed separately, loop a section, see the key and BPM</span></li>
+<li><span aria-hidden="true" style="color:var(--violet)">&#8226;</span><span>A studio for your own files, with export</span></li>
+</ul>
+<div class="foot">
+<span class="stack-tags mono">javascript &#183; web audio &#183; firefox</span>
+<a class="go" href="https://github.com/ivx22/encore" style="color:var(--violet)">View on GitHub <span aria-hidden="true">&#8594;</span></a>
+</div>
+</div>
+<div class="preview" aria-hidden="true">
+<div class="ph"><span class="display" style="font-weight:700;font-size:17px">Encore</span><span class="mono" style="font-size:12px;color:var(--faint)">live stadium</span></div>
+<div class="stage"><svg viewBox="0 0 380 210" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#2B2C33" stroke-width="1.5"><path d="M50 210a140 140 0 0 1 280 0M15 210a175 175 0 0 1 350 0M-20 210a210 210 0 0 1 420 0"/></svg><i style="height:34px;animation-delay:-0.1s"></i><i style="height:52px;animation-delay:-0.7s"></i><i style="height:74px;animation-delay:-0.35s"></i><i style="height:96px;animation-delay:-0.9s"></i><i style="height:70px;animation-delay:-0.5s"></i><i style="height:112px;animation-delay:-0.2s"></i><i style="height:128px;animation-delay:-0.65s"></i><i style="height:104px;animation-delay:-0.4s"></i><i style="height:120px;animation-delay:-0.85s"></i><i style="height:82px;animation-delay:-0.15s"></i><i style="height:98px;animation-delay:-0.6s"></i><i style="height:66px;animation-delay:-0.3s"></i><i style="height:48px;animation-delay:-0.75s"></i><i style="height:30px;animation-delay:-0.45s"></i></div>
+<div class="chips"><span class="on">Stadium</span><span>Club</span><span>Underground</span><span>Tunnel</span></div>
+</div>
+</article>
+
 </div>
 </section>
 
@@ -304,7 +336,7 @@ footer{padding:120px 0 56px;display:flex;flex-wrap:wrap;gap:20px 40px;align-item
 <p>Most of my projects still live in private repos. I'm bringing them over one at a time, once they're tidy enough to share.</p>
 </div>
 <div style="flex:1 1 300px;min-width:0">
-<div class="mono" style="display:flex;justify-content:space-between;font-size:13px;color:var(--faint)"><span>3 here</span><span>more on the way</span></div>
+<div class="mono" style="display:flex;justify-content:space-between;font-size:13px;color:var(--faint)"><span>4 here</span><span>more on the way</span></div>
 <div class="prog" aria-hidden="true"><div><i></i></div></div>
 </div>
 </section>
